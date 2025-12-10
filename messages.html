@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简约技工 - 消息中心</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF4D4F',
+            secondary: '#1890FF',
+            success: '#52C41A',
+            warning: '#FAAD14',
+            background: '#F5F5F5',
+            card: '#FFFFFF',
+            text: {
+              primary: '#333333',
+              secondary: '#666666',
+              light: '#999999'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      }
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: theme('colors.success');
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .avatar-blue {
+        border: 2px solid #1890FF;
+        background-color: #E6F7FF;
+      }
+      .avatar-green {
+        border: 2px solid #52C41A;
+        background-color: #F6FFED;
+      }
+      .avatar-orange {
+        border: 2px solid #FAAD14;
+        background-color: #FFFBE6;
+      }
+      .avatar-red {
+        border: 2px solid #FF4D4F;
+        background-color: #FFF2F0;
+      }
+      .avatar-purple {
+        border: 2px solid #722ED1;
+        background-color: #F9F0FF;
+      }
+      .message-count {
+        background-color: theme('colors.primary');
+        color: white;
+        border-radius: 10px;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+        margin-left: 4px;
+      }
+      .message-count {
+        background-color: theme('colors.primary');
+        color: white;
+        border-radius: 10px;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+        margin-left: 4px;
+      }
+      .tab-active {
+        color: theme('colors.primary');
+        border-bottom: 2px solid theme('colors.primary');
+      }
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-text-primary min-h-screen">
+  <!-- 小程序容器 -->
+  <div class="max-w-xs mx-auto bg-white min-h-screen relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div class="flex justify-between items-center px-4 py-3 border-b">
+        <div class="flex items-center">
+          <button id="back-to-home" class="mr-4 text-text-secondary">
+          </button>
+          <h1 class="text-lg font-medium">消息中心</h1>
+        </div>
+        <div class="flex items-center">
+        </div>
+      </div>
+    </header>
+
+  <!-- 消息分类标签 -->
+  <div class="bg-white shadow-sm flex border-b">
+    <button class="flex-1 py-3 text-center tab-active" data-tab="all">全部</button>
+    <button class="flex-1 py-3 text-center text-text-secondary" data-tab="system">系统消息</button>
+    <button class="flex-1 py-3 text-center text-text-secondary" data-tab="order">订单提醒</button>
+    <button class="flex-1 py-3 text-center text-text-secondary" data-tab="chat">聊天消息</button>
+  </div>
+
+  <!-- 主要内容区域 -->
+  <main class="p-4 pb-20">
+    <!-- 全部消息 -->
+    <div id="all-messages" class="message-tab">
+      <!-- 系统通知 - 新订单 -->
+      <div class="bg-white p-4 border-b message-item" data-type="system">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+            <i class="fa fa-bell text-blue-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <h3 class="font-medium">系统通知</h3>
+                <span class="message-dot"></span>
+              </div>
+              <span class="text-xs text-text-light">10:25</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您有一个新的服务订单，请及时处理</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 聊天消息 -->
+      <div class="bg-white p-4 border-b message-item" data-type="chat">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-green flex items-center justify-center mr-3">
+            <i class="fa fa-user text-green-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <h3 class="font-medium">王师傅</h3>
+                <span class="message-dot"></span>
+              </div>
+              <span class="text-xs text-text-light">昨天</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">我已经到达您的位置，现在可以开始维修了</p>
+          </div>
+          <span class="badge">2</span>
+        </div>
+      </div>
+      
+      <!-- 订单提醒 - 发货 -->
+      <div class="bg-white p-4 border-b message-item" data-type="order">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-orange flex items-center justify-center mr-3">
+            <i class="fa fa-shopping-bag text-orange-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">订单提醒</h3>
+              <span class="text-xs text-text-light">昨天</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您购买的不锈钢铰链已经发货，预计明天送达</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 系统通知 - 优惠活动 -->
+      <div class="bg-white p-4 border-b message-item" data-type="system">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-red flex items-center justify-center mr-3">
+            <i class="fa fa-gift text-red-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">优惠活动</h3>
+              <span class="text-xs text-text-light">07-18</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">新用户专享，首次下单立减20元，点击领取优惠券</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 订单提醒 - 维修完成 -->
+      <div class="bg-white p-4 border-b message-item" data-type="order">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-green flex items-center justify-center mr-3">
+            <i class="fa fa-check-circle text-green-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">维修完成通知</h3>
+              <span class="text-xs text-text-light">07-15</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您的家电维修已完成，请确认并支付费用</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 订单提醒 - 评价提醒 -->
+      <div class="bg-white p-4 border-b message-item" data-type="order">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-blue flex items-center justify-center mr-3">
+            <i class="fa fa-star text-blue-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">评价提醒</h3>
+              <span class="text-xs text-text-light">07-10</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您有一个订单已完成，请对服务进行评价</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 系统通知 - 账户安全 -->
+      <div class="bg-white p-4 border-b message-item" data-type="system">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-purple flex items-center justify-center mr-3">
+            <i class="fa fa-shield text-purple-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">账户安全</h3>
+              <span class="text-xs text-text-light">07-05</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您的账户已成功绑定手机号，安全等级提升</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 订单提醒 - 退款通知 -->
+      <div class="bg-white p-4 border-b message-item" data-type="order">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-orange flex items-center justify-center mr-3">
+            <i class="fa fa-credit-card text-orange-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">退款通知</h3>
+              <span class="text-xs text-text-light">07-01</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您的退款申请已审核通过，资金将在1-3个工作日内退回原支付账户</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 系统消息 -->
+    <div id="system-messages" class="message-tab hidden">
+      <!-- 系统通知 - 新订单 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+            <i class="fa fa-bell text-blue-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <h3 class="font-medium">系统通知</h3>
+                <span class="message-dot"></span>
+              </div>
+              <span class="text-xs text-text-light">10:25</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您有一个新的服务订单，请及时处理</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 系统通知 - 优惠活动 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-red flex items-center justify-center mr-3">
+            <i class="fa fa-gift text-red-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">优惠活动</h3>
+              <span class="text-xs text-text-light">07-18</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">新用户专享，首次下单立减20元，点击领取优惠券</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 系统通知 - 账户安全 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-purple flex items-center justify-center mr-3">
+            <i class="fa fa-shield text-purple-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">账户安全</h3>
+              <span class="text-xs text-text-light">07-05</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您的账户已成功绑定手机号，安全等级提升</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 订单提醒 -->
+    <div id="order-messages" class="message-tab hidden">
+      <!-- 订单提醒 - 发货 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-orange flex items-center justify-center mr-3">
+            <i class="fa fa-shopping-bag text-orange-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">订单提醒</h3>
+              <span class="text-xs text-text-light">昨天</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您购买的不锈钢铰链已经发货，预计明天送达</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 订单提醒 - 维修完成 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-green flex items-center justify-center mr-3">
+            <i class="fa fa-check-circle text-green-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">维修完成通知</h3>
+              <span class="text-xs text-text-light">07-15</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您的家电维修已完成，请确认并支付费用</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 订单提醒 - 评价提醒 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-blue flex items-center justify-center mr-3">
+            <i class="fa fa-star text-blue-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">评价提醒</h3>
+              <span class="text-xs text-text-light">07-10</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您有一个订单已完成，请对服务进行评价</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 订单提醒 - 退款通知 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-orange flex items-center justify-center mr-3">
+            <i class="fa fa-credit-card text-orange-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <h3 class="font-medium">退款通知</h3>
+              <span class="text-xs text-text-light">07-01</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">您的退款申请已审核通过，资金将在1-3个工作日内退回原支付账户</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 聊天消息 -->
+    <div id="chat-messages" class="message-tab hidden">
+      <!-- 聊天消息 -->
+      <div class="bg-white p-4 border-b">
+        <div class="flex items-center">
+          <div class="w-10 h-10 rounded-full avatar-green flex items-center justify-center mr-3">
+            <i class="fa fa-user text-green-500"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <h3 class="font-medium">王师傅</h3>
+                <span class="message-dot"></span>
+              </div>
+              <span class="text-xs text-text-light">昨天</span>
+            </div>
+            <p class="text-sm text-text-secondary mt-1">我已经到达您的位置，现在可以开始维修了</p>
+          </div>
+          <span class="badge">2</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部导航栏 -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-xs mx-auto bg-white border-t flex justify-around items-center py-2 z-10">
+    <a href="index.html" class="flex flex-col items-center text-text-light relative flex-1">
+      <i class="fa fa-home text-lg"></i>
+      <span class="text-xs mt-1">首页</span>
+    </a>
+    <a href="messages.html" class="flex flex-col items-center text-primary relative flex-1">
+      <i class="fa fa-commenting text-lg"></i>
+      <span class="text-xs mt-1">消息</span>
+      <span class="badge" id="message-badge">3</span>
+    </a>
+    <a href="mall.html" class="flex flex-col items-center text-text-light flex-1">
+      <i class="fa fa-shopping-bag text-lg"></i>
+      <span class="text-xs mt-1">商城</span>
+    </a>
+    <a href="my.html" class="flex flex-col items-center text-text-light relative flex-1">
+      <i class="fa fa-user text-lg"></i>
+      <span class="text-xs mt-1">我的</span>
+    </a>
+  </nav>
+</div>
+
+  <script>
+    // 返回首页按钮点击事件
+    document.getElementById('back-to-home').addEventListener('click', function() {
+      window.location.href = 'index.html';
+    });
+    
+    // 页面加载完成后初始化消息数量
+    document.addEventListener('DOMContentLoaded', function() {
+      initMessageCount();
+    });
+    
+    // 初始化消息数量显示
+    function initMessageCount() {
+      const savedCount = localStorage.getItem('unreadMessageCount');
+      const count = savedCount ? parseInt(savedCount) : 3; // 默认3条未读消息
+      
+      // 更新底部导航栏的消息数量
+      const badge = document.getElementById('message-badge');
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = count;
+          badge.style.display = 'flex';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+    }
+    
+    // 底部导航点击事件
+    const navItems = document.querySelectorAll('nav a');
+    navItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        // 移除所有导航项的激活状态
+        navItems.forEach(navItem => {
+          navItem.classList.remove('text-primary');
+          navItem.classList.add('text-text-light');
+        });
+        
+        // 添加当前项的激活状态
+        this.classList.remove('text-text-light');
+        this.classList.add('text-primary');
+        
+        // 获取导航名称
+        const navName = this.querySelector('span')?.textContent || '页面';
+        
+        // 显示提示
+        showToast(`切换到${navName}`);
+        
+        // 如果是当前页面，阻止默认行为
+        if (this.getAttribute('href') === window.location.pathname.split('/').pop()) {
+          e.preventDefault();
+        }
+      });
+    });
+    
+    // 消息分类标签切换
+    const tabButtons = document.querySelectorAll('[data-tab]');
+    const messageTabs = document.querySelectorAll('.message-tab');
+    
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const tabId = this.getAttribute('data-tab');
+        
+        // 更新标签按钮样式
+        tabButtons.forEach(btn => {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-text-secondary');
+        });
+        this.classList.add('tab-active');
+        this.classList.remove('text-text-secondary');
+        
+        // 显示对应标签的消息
+        messageTabs.forEach(tab => {
+          tab.classList.add('hidden');
+        });
+        document.getElementById(`${tabId}-messages`).classList.remove('hidden');
+      });
+    });
+    
+    // 消息项点击事件
+    const messageItems = document.querySelectorAll('.message-item');
+    messageItems.forEach(item => {
+      item.addEventListener('click', function() {
+        // 移除未读红点
+        const dot = this.querySelector('.message-dot');
+        if (dot) {
+          dot.remove();
+          
+          // 更新消息数量
+          updateMessageCount();
+        }
+        
+        // 获取消息类型和内容
+        const messageType = this.getAttribute('data-type');
+        const messageTitle = this.querySelector('h3').textContent;
+        const messageContent = this.querySelector('p').textContent;
+        
+        // 显示提示
+        showToast(`您点击了${messageTitle}`);
+        
+        // 如果是订单提醒，可以跳转到订单详情页面
+        if (messageType === 'order') {
+          // 跳转到订单详情页面
+          setTimeout(() => {
+            window.location.href = 'order-detail.html';
+          }, 1000);
+        }
+      });
+    });
+    
+    // 更新消息数量函数
+    function updateMessageCount() {
+      // 从localStorage获取当前未读消息数量
+      const savedCount = localStorage.getItem('unreadMessageCount');
+      let count = savedCount ? parseInt(savedCount) : 0;
+      
+      // 如果数量大于0，减少1
+      if (count > 0) {
+        count--;
+        localStorage.setItem('unreadMessageCount', count);
+        
+        // 更新底部导航栏的消息数量
+        const badge = document.getElementById('message-badge');
+        if (badge) {
+          if (count > 0) {
+            badge.textContent = count;
+          } else {
+            badge.style.display = 'none';
+          }
+        }
+      }
+    }
+    
+    // 显示提示函数
+    function showToast(message) {
+      // 创建提示元素
+      const toast = document.createElement('div');
+      toast.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black bg-opacity-70 text-white px-4 py-2 rounded-lg z-50';
+      toast.textContent = message;
+      
+      // 添加到页面
+      document.body.appendChild(toast);
+      
+      // 2秒后移除
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商城 - 简约技工</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+            secondary: '#10B981',
+            background: '#F5F7FA',
+            card: '#FFFFFF',
+            'text-primary': '#1F2937',
+            'text-secondary': '#6B7280',
+            'text-light': '#9CA3AF'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 2px 8px rgba(0, 0, 0, 0.08)',
+            'card-hover': '0 4px 12px rgba(0, 0, 0, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .card-hover {
+        @apply transition-all duration-300;
+      }
+      .card-hover:hover {
+        @apply transform -translate-y-1 shadow-card-hover;
+      }
+      .tab-active {
+        @apply text-primary border-b-2 border-primary;
+      }
+      .badge {
+        @apply absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-text-primary min-h-screen">
+  <!-- 小程序容器 -->
+  <div class="max-w-xs mx-auto bg-white min-h-screen relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div class="flex justify-between items-center px-4 py-3 border-b">
+        <div class="flex items-center">
+          <i class="fa fa-shopping-bag text-primary mr-2"></i>
+          <span class="font-medium">商城</span>
+        </div>
+        <div class="text-gray-500 text-sm">
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="p-4 pb-20">
+      <!-- 搜索栏 -->
+      <div class="relative mb-6">
+        <input type="text" placeholder="搜索商品" class="w-full px-4 py-2 pl-10 border border-gray-200 rounded-lg text-sm">
+        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+      </div>
+      
+      <!-- 商品分类 -->
+      <div class="bg-white rounded-lg p-4 mb-6 overflow-x-auto">
+        <div class="flex space-x-6 min-w-max">
+          <a href="#" class="text-primary font-medium text-sm">全部</a>
+          <a href="#" class="text-text-secondary text-sm">五金工具</a>
+          <a href="#" class="text-text-secondary text-sm">水电材料</a>
+          <a href="#" class="text-text-secondary text-sm">灯具照明</a>
+          <a href="#" class="text-text-secondary text-sm">厨卫配件</a>
+          <a href="#" class="text-text-secondary text-sm">门窗五金</a>
+          <a href="#" class="text-text-secondary text-sm">电动工具</a>
+        </div>
+      </div>
+      
+      <!-- 五金商品 -->
+      <section class="mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="font-medium">热门商品</h2>
+          <a href="#" class="text-secondary text-sm">更多</a>
+        </div>
+        
+        <div class="grid grid-cols-1 gap-4">
+          <!-- 五金商品1 -->
+          <div class="bg-card rounded-lg p-4 shadow-card flex items-center card-hover">
+            <img src="https://p26-doubao-search-sign.byteimg.com/labis/829ca69178701c0bdcbf698983760d9e~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259296&amp;x-signature=4Ke%2Bz7GAvH3p16VB%2FXKF8ogVapk%3D" alt="不锈钢铰链" class="w-20 h-20 rounded object-cover mr-4">
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <h3 class="font-medium text-base">不锈钢铰链</h3>
+                <span class="bg-blue-100 text-blue-600 text-xs px-2 py-0.5 rounded-full">热销</span>
+              </div>
+              <p class="text-text-light text-sm mt-1">橱柜门铰链，静音缓冲，304不锈钢材质</p>
+              <div class="flex justify-between items-center mt-2">
+                <p class="text-primary text-base font-medium">¥19.9起</p>
+                <button class="bg-primary text-white text-xs px-3 py-1 rounded-full">立即购买</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 五金商品2 -->
+          <div class="bg-card rounded-lg p-4 shadow-card flex items-center card-hover">
+            <img src="https://p26-doubao-search-sign.byteimg.com/labis/496a70e0ec34b2686c850fa8d6f6c44d~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259296&amp;x-signature=smgih17d%2FYJKlswW%2FTbcKo8AGmc%3D" alt="不锈钢角码" class="w-20 h-20 rounded object-cover mr-4">
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <h3 class="font-medium text-base">不锈钢角码</h3>
+                <span class="bg-green-100 text-green-600 text-xs px-2 py-0.5 rounded-full">新品</span>
+              </div>
+              <p class="text-text-light text-sm mt-1">家具固定支架，加厚耐用，防锈防腐</p>
+              <div class="flex justify-between items-center mt-2">
+                <p class="text-primary text-base font-medium">¥9.9起</p>
+                <button class="bg-primary text-white text-xs px-3 py-1 rounded-full">立即购买</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 五金商品3 -->
+          <div class="bg-card rounded-lg p-4 shadow-card flex items-center card-hover">
+            <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1996027708015509504~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259296&amp;x-signature=gKjDrGm%2BLe%2B5SZs%2Bq3P3G0aayjI%3D" alt="门锁套装" class="w-20 h-20 rounded object-cover mr-4">
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <h3 class="font-medium text-base">门锁套装</h3>
+                <span class="bg-yellow-100 text-yellow-600 text-xs px-2 py-0.5 rounded-full">推荐</span>
+              </div>
+              <p class="text-text-light text-sm mt-1">室内门执手锁，带钥匙，不锈钢材质</p>
+              <div class="flex justify-between items-center mt-2">
+                <p class="text-primary text-base font-medium">¥89.9起</p>
+                <button class="bg-primary text-white text-xs px-3 py-1 rounded-full">立即购买</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 五金商品4 -->
+          <div class="bg-card rounded-lg p-4 shadow-card flex items-center card-hover">
+            <img src="https://p26-doubao-search-sign.byteimg.com/labis/697d0f2b0413545fcb07c7f37bc60f1b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259295&amp;x-signature=fNjPBo3SWyj2MhXmQGHN5dX9lS8%3D" alt="工具套装" class="w-20 h-20 rounded object-cover mr-4">
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <h3 class="font-medium text-base">工具套装</h3>
+                <span class="bg-purple-100 text-purple-600 text-xs px-2 py-0.5 rounded-full">超值</span>
+              </div>
+              <p class="text-text-light text-sm mt-1">多功能维修工具，家用必备，套装组合</p>
+              <div class="flex justify-between items-center mt-2">
+                <p class="text-primary text-base font-medium">¥129起</p>
+                <button class="bg-primary text-white text-xs px-3 py-1 rounded-full">立即购买</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 猜你喜欢 -->
+      <section class="mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="font-medium">猜你喜欢</h2>
+          <a href="#" class="text-secondary text-sm">换一批</a>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <!-- 猜你喜欢1 -->
+          <div class="bg-card rounded-lg p-3 shadow-card card-hover">
+            <div class="relative mb-2">
+              <img src="https://p26-doubao-search-sign.byteimg.com/labis/829ca69178701c0bdcbf698983760d9e~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259296&amp;x-signature=4Ke%2Bz7GAvH3p16VB%2FXKF8ogVapk%3D" alt="不锈钢铰链" class="w-full h-32 object-cover rounded">
+              <span class="absolute top-1 right-1 bg-blue-100 text-blue-600 text-xs px-2 py-0.5 rounded-full">热销</span>
+            </div>
+            <h3 class="font-medium text-sm line-clamp-2 h-10">不锈钢铰链</h3>
+            <p class="text-primary text-sm font-medium mt-1">¥19.9起</p>
+          </div>
+          
+          <!-- 猜你喜欢2 -->
+          <div class="bg-card rounded-lg p-3 shadow-card card-hover">
+            <div class="relative mb-2">
+              <img src="https://p26-doubao-search-sign.byteimg.com/labis/496a70e0ec34b2686c850fa8d6f6c44d~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259296&amp;x-signature=smgih17d%2FYJKlswW%2FTbcKo8AGmc%3D" alt="不锈钢角码" class="w-full h-32 object-cover rounded">
+              <span class="absolute top-1 right-1 bg-green-100 text-green-600 text-xs px-2 py-0.5 rounded-full">新品</span>
+            </div>
+            <h3 class="font-medium text-sm line-clamp-2 h-10">不锈钢角码</h3>
+            <p class="text-primary text-sm font-medium mt-1">¥9.9起</p>
+          </div>
+          
+          <!-- 猜你喜欢3 -->
+          <div class="bg-card rounded-lg p-3 shadow-card card-hover">
+            <div class="relative mb-2">
+              <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1996027708015509504~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259296&amp;x-signature=gKjDrGm%2BLe%2B5SZs%2Bq3P3G0aayjI%3D" alt="门锁套装" class="w-full h-32 object-cover rounded">
+              <span class="absolute top-1 right-1 bg-yellow-100 text-yellow-600 text-xs px-2 py-0.5 rounded-full">推荐</span>
+            </div>
+            <h3 class="font-medium text-sm line-clamp-2 h-10">门锁套装</h3>
+            <p class="text-primary text-sm font-medium mt-1">¥89.9起</p>
+          </div>
+          
+          <!-- 猜你喜欢4 -->
+          <div class="bg-card rounded-lg p-3 shadow-card card-hover">
+            <div class="relative mb-2">
+              <img src="https://p26-doubao-search-sign.byteimg.com/labis/697d0f2b0413545fcb07c7f37bc60f1b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777259295&amp;x-signature=fNjPBo3SWyj2MhXmQGHN5dX9lS8%3D" alt="工具套装" class="w-full h-32 object-cover rounded">
+              <span class="absolute top-1 right-1 bg-purple-100 text-purple-600 text-xs px-2 py-0.5 rounded-full">超值</span>
+            </div>
+            <h3 class="font-medium text-sm line-clamp-2 h-10">工具套装</h3>
+            <p class="text-primary text-sm font-medium mt-1">¥129起</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-xs mx-auto bg-white border-t flex justify-around items-center py-2 z-10">
+      <a href="index.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-home text-lg"></i>
+        <span class="text-xs mt-1">首页</span>
+      </a>
+      <a href="messages.html" class="flex flex-col items-center text-text-light relative flex-1">
+        <i class="fa fa-commenting text-lg"></i>
+        <span class="text-xs mt-1">消息</span>
+        <span class="badge" id="message-badge">3</span>
+      </a>
+      <a href="mall.html" class="flex flex-col items-center text-primary flex-1">
+        <i class="fa fa-shopping-bag text-lg"></i>
+        <span class="text-xs mt-1">商城</span>
+      </a>
+      <a href="my.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-user text-lg"></i>
+        <span class="text-xs mt-1">我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化消息数量
+      initMessageCount();
+      
+      // 更新消息数量函数
+      function updateMessageCount(count) {
+        // 保存到localStorage
+        localStorage.setItem('unreadMessageCount', count);
+        
+        // 更新显示
+        const badge = document.getElementById('message-badge');
+        if (badge) {
+          if (count > 0) {
+            badge.textContent = count;
+            badge.style.display = 'flex';
+          } else {
+            badge.style.display = 'none';
+          }
+        }
+      }
+      
+      // 初始化消息数量
+      function initMessageCount() {
+        const savedCount = localStorage.getItem('unreadMessageCount');
+        const count = savedCount ? parseInt(savedCount) : 3; // 默认3条未读消息
+        updateMessageCount(count);
+      }
+      
+      // 商品卡片点击事件
+      const productCards = document.querySelectorAll('.card-hover');
+      productCards.forEach(card => {
+        card.addEventListener('click', function() {
+          // 添加点击效果
+          this.classList.add('opacity-80');
+          setTimeout(() => {
+            this.classList.remove('opacity-80');
+          }, 200);
+          
+          // 获取商品信息
+          const name = this.querySelector('h3')?.textContent || '商品';
+          const price = this.querySelector('p.text-primary')?.textContent || '';
+          
+          // 显示提示
+          if (price) {
+            showToast(`您选择了${name}，${price}`);
+          } else {
+            showToast(`您选择了${name}`);
+          }
+        });
+      });
+      
+      // 立即购买按钮点击事件
+      const buyButtons = document.querySelectorAll('button.bg-primary');
+      buyButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.stopPropagation(); // 阻止冒泡
+          
+          // 添加点击效果
+          this.classList.add('opacity-80');
+          setTimeout(() => {
+            this.classList.remove('opacity-80');
+          }, 200);
+          
+          // 获取商品信息
+          const card = this.closest('.card-hover');
+          const name = card.querySelector('h3')?.textContent || '商品';
+          const price = card.querySelector('p.text-primary')?.textContent || '';
+          
+          // 显示提示
+          showToast(`已加入购物车：${name}，${price}`);
+        });
+      });
+      
+      // 底部导航点击事件
+      const navItems = document.querySelectorAll('nav a');
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          // 移除所有导航项的激活状态
+          navItems.forEach(navItem => {
+            navItem.classList.remove('text-primary');
+            navItem.classList.add('text-text-light');
+          });
+          
+          // 添加当前项的激活状态
+          this.classList.remove('text-text-light');
+          this.classList.add('text-primary');
+          
+          // 获取导航名称
+          const navName = this.querySelector('span')?.textContent || '页面';
+          
+          // 显示提示
+          showToast(`切换到${navName}`);
+          
+          // 如果是当前页面，阻止默认行为
+          if (this.getAttribute('href') === window.location.pathname.split('/').pop()) {
+            e.preventDefault();
+          }
+        });
+      });
+      
+      // 显示提示函数
+      function showToast(message) {
+        // 创建提示元素
+        const toast = document.createElement('div');
+        toast.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black bg-opacity-70 text-white px-4 py-2 rounded-lg z-50';
+        toast.textContent = message;
+        
+        // 添加到页面
+        document.body.appendChild(toast);
+        
+        // 2秒后移除
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+          setTimeout(() => {
+            document.body.removeChild(toast);
+          }, 300);
+        }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>

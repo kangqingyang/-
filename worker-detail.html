@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简约技工 - 维修人员详情</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF4D4F',
+            secondary: '#1890FF',
+            success: '#52C41A',
+            warning: '#FAAD14',
+            background: '#F5F5F5',
+            card: '#FFFFFF',
+            text: {
+              primary: '#333333',
+              secondary: '#666666',
+              light: '#999999'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      }
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: theme('colors.success');
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .service-tag {
+        background-color: rgba(24, 144, 255, 0.1);
+        color: theme('colors.secondary');
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        display: inline-block;
+      }
+      .star-rating {
+        color: theme('colors.warning');
+      }
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-text-primary min-h-screen">
+  <!-- 小程序容器 -->
+  <div class="max-w-xs mx-auto bg-white min-h-screen relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div class="flex justify-between items-center px-4 py-3 border-b">
+        <div class="flex items-center">
+          <button id="back-to-home" class="mr-2 text-text-secondary">
+            <i class="fa fa-arrow-left"></i>
+          </button>
+          <span class="font-medium">维修人员详情</span>
+        </div>
+        <div class="text-gray-500">
+          <i class="fa fa-share-alt"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="p-4 pb-20">
+      <!-- 维修人员基本信息 -->
+      <section class="bg-white rounded-lg shadow-card p-4 mb-6">
+        <div class="flex flex-col items-center">
+          <div class="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden border-2 border-primary mb-4">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/7140b3b64573488bb47b50589877f8da~tplv-a9rns2rl98-image.image?rcl=20251029102432DAE312F337B16F56FD69&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1762309476&amp;x-signature=2jHKa0CWYHSc9bnsn92WwvUI%2Fbk%3D" alt="维修人员" class="w-full h-full object-cover" id="worker-avatar">
+          </div>
+          <h2 class="text-xl font-bold mb-1" id="worker-name">王师傅</h2>
+          <div class="flex items-center mb-2">
+            <div class="flex star-rating mr-1">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+            </div>
+            <span class="text-text-secondary" id="worker-rating">4.9/5.0</span>
+          </div>
+          <div class="text-text-light text-sm mb-4" id="worker-orders">已完成订单: 128单</div>
+          
+          <div class="flex justify-center w-full mb-4">
+            <button class="bg-primary text-white px-6 py-2 rounded-full mr-2">立即预约</button>
+            <button class="border border-primary text-primary px-4 py-2 rounded-full">
+              <i class="fa fa-phone mr-1"></i> 电话联系
+            </button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 服务范围 -->
+      <section class="bg-white rounded-lg shadow-card p-4 mb-6">
+        <h3 class="font-medium mb-3 flex items-center">
+          <i class="fa fa-wrench text-secondary mr-2"></i>
+          服务范围
+        </h3>
+        <div class="flex flex-wrap" id="service-ranges">
+          <span class="service-tag">厨具维修</span>
+          <span class="service-tag">家电维修</span>
+          <span class="service-tag">水电维修</span>
+          <span class="service-tag">管道维修</span>
+          <span class="service-tag">灯具维修</span>
+          <span class="service-tag">家具维修</span>
+        </div>
+      </section>
+      
+      
+      
+      <!-- 用户评价 -->
+      <section class="bg-white rounded-lg shadow-card p-4 mb-6">
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="font-medium flex items-center">
+            <i class="fa fa-comment text-secondary mr-2"></i>
+            用户评价
+          </h3>
+          <a href="#" class="text-secondary text-sm">查看全部</a>
+        </div>
+        
+        <div class="space-y-4">
+          <!-- 评价1 -->
+          <div class="border-b pb-3">
+            <div class="flex justify-between items-center mb-1">
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-gray-200 mr-2"></div>
+                <span class="text-sm font-medium">张先生先生生</span>
+              </div>
+              <div class="flex star-rating text-xs">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+            </div>
+            <p class="text-sm text-text-secondary">师傅傅师傅师傅技术很好，很快就修好了我的冰箱问题，收费也很合理，非常满意！</p>
+            <div class="text-xs text-text-light mt-1">2025-07-18</div>
+          </div>
+          
+          <!-- 评价2 -->
+          <div class="border-b pb-3">
+            <div class="flex justify-between items-center mb-1">
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-gray-200 mr-2"></div>
+                <span class="text-sm font-medium">李女士</span>
+              </div>
+              <div class="flex star-rating text-xs">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-half-o"></i>
+              </div>
+            </div>
+            <p class="text-sm text-text-secondary">服务很专业，态度也很好，解决了我家洗衣机漏水的问题，非常感谢！</p>
+            <div class="text-xs text-text-light mt-1">2025-07-15</div>
+          </div>
+          
+          <!-- 评价3 -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-gray-200 mr-2"></div>
+                <span class="text-sm font-medium">张先生</span>
+              </div>
+              <div class="flex star-rating text-xs">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star-o"></i>
+              </div>
+            </div>
+            <p class="text-sm text-text-secondary">师傅师傅很准时时，技术也不错，就是价格有点高，希望能有优惠活动。</p>
+            <div class="text-xs text-text-light mt-1">2025-07-10</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-xs mx-auto bg-white border-t flex justify-around items-center py-2 z-10">
+      <a href="index.html" class="flex flex-col items-center text-text-light relative flex-1">
+        <i class="fa fa-home text-lg"></i>
+        <span class="text-xs mt-1">首页</span>
+      </a>
+      <a href="messages.html" class="flex flex-col items-center text-text-light relative flex-1">
+        <i class="fa fa-commenting text-lg"></i>
+        <span class="text-xs mt-1">消息</span>
+        <span class="badge" id="message-badge">3</span>
+      </a>
+      <a href="my.html" class="flex flex-col items-center text-text-light relative flex-1">
+        <i class="fa fa-user text-lg"></i>
+        <span class="text-xs mt-1">我的</span>
+      </a>
+    </nav>
+    </div>
+
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 返回首页按钮点击事件
+      document.getElementById('back-to-home').addEventListener('click', function() {
+        window.location.href = 'index.html';
+      });
+      
+      // 从URL获取维修人员ID
+      const urlParams = new URLSearchParams(window.location.search);
+      const workerId = urlParams.get('id');
+      
+      // 根据ID加载不同维修人员的信息
+      if (workerId) {
+        loadWorkerInfo(workerId);
+      }
+      
+      // 预约按钮点击事件
+      document.querySelector('button.bg-primary').addEventListener('click', function() {
+        showToast('预约成功，请等待师傅联系您');
+      });
+      
+      // 电话联系按钮点击事件
+      document.querySelector('button.border-primary').addEventListener('click', function() {
+        showToast('电话已接通，请耐心等待...');
+      });
+      
+      // 显示提示函数
+      function showToast(message) {
+        // 创建提示元素
+        const toast = document.createElement('div');
+        toast.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black bg-opacity-70 text-white px-4 py-2 rounded-lg z-50';
+        toast.textContent = message;
+        
+        // 添加到页面
+        document.body.appendChild(toast);
+        
+        // 2秒后移除
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+          setTimeout(() => {
+            document.body.removeChild(toast);
+          }, 300);
+        }, 2000);
+      }
+      
+      // 根据加载维修人员信息
+      function loadWorkerInfo(id) {
+        // 模拟不同维修人员的数据
+        const workers = {
+          '1': {
+            name: '王师傅',
+            avatar: 'https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/7140b3b64573488bb47b50589877f8da~tplv-a9rns2rl98-image.image?rcl=20251029102432DAE312F337B16F56FD69&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1762309476&amp;x-signature=2jHKa0CWYHSc9bnsn92WwvUI%2Fbk%3D',
+            rating: '4.9/5.0',
+            orders: '已完成订单: 128单',
+            services: ['厨具维修', '家电维修', '水电维修', '管道维修', '灯具维修', '家具维修'],
+            expert: '水电专家',
+            experience: '5年经验',
+            responseTime: '15分钟'
+          },
+          '2': {
+            name: '李师傅',
+            avatar: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2081172917895430151~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777256014&amp;x-signature=LEjws37Rf75tyKijYK%2BMSLYt5yA%3D',
+            rating: '4.8/5.0',
+            orders: '已完成订单: 96单',
+            services: ['家电维修', '空调维修', '冰箱维修', '洗衣机维修', '电视维修'],
+            expert: '家电专家',
+            experience: '3年经验',
+            responseTime: '20分钟'
+          },
+          '3': {
+            name: '赵师傅',
+            avatar: 'https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2072717913973063680~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1777256014&amp;x-signature=ukoYtgh6j4i4Xxa6IJiGwLRsxYA%3D',
+            rating: '4.7/5.0',
+            orders: '已完成订单: 85单',
+            services: ['水电维修', '管道维修', '灯具安装', '开关插座维修', '线路改造'],
+            expert: '全能技工',
+            experience: '8年经验',
+            responseTime: '10分钟'
+          }
+        };
+        
+        // 获取对应维修人员的数据
+        const worker = workers[id] || workers['1'];
+        
+        // 更新页面内容
+        document.getElementById('worker-name').textContent = worker.name;
+        document.getElementById('worker-avatar').src = worker.avatar;
+        document.getElementById('worker-avatar').alt = worker.name;
+        document.getElementById('worker-rating').textContent = worker.rating;
+        document.getElementById('worker-orders').textContent = worker.orders;
+        
+        // 更新服务范围
+        const serviceRangesContainer = document.getElementById('service-ranges');
+        serviceRangesContainer.innerHTML = '';
+        
+        worker.services.forEach(service => {
+          const span = document.createElement('span');
+          span.className = 'service-tag';
+          span.textContent = service;
+          serviceRangesContainer.appendChild(span);
+        });
+      }
+      
+      // 初始化消息数量显示
+      initMessageCount();
+      
+      // 底部导航点击事件
+      const navItems = document.querySelectorAll('nav a');
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          // 移除所有导航项的激活状态
+          navItems.forEach(navItem => {
+            navItem.classList.remove('text-primary');
+            navItem.classList.add('text-text-light');
+          });
+          
+          // 添加当前项的激活状态
+          this.classList.remove('text-text-light');
+          this.classList.add('text-primary');
+          
+          // 获取导航名称
+          const navName = this.querySelector('span')?.textContent || '页面';
+          
+          // 显示提示
+          showToast(`切换到${navName}`);
+          
+          // 如果是当前页面，阻止默认行为
+          if (this.getAttribute('href') === window.location.pathname.split('/').pop()) {
+            e.preventDefault();
+          }
+        });
+      });
+    });
+    
+    // 初始化消息数量显示
+    function initMessageCount() {
+      const savedCount = localStorage.getItem('unreadMessageCount');
+      const count = savedCount ? parseInt(savedCount) : 3; // 默认3条未读消息
+      
+      // 更新底部导航栏的消息数量
+      const badge = document.getElementById('message-badge');
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = count;
+          badge.style.display = 'flex';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+    }
+  </script>
+</div>
+</body>
+</html>

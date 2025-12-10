@@ -1,0 +1,405 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简约技工 - 上门维修小程序</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF4D4F',
+            secondary: '#1890FF',
+            success: '#52C41A',
+            warning: '#FAAD14',
+            background: '#F5F5F5',
+            card: '#FFFFFF',
+            text: {
+              primary: '#333333',
+              secondary: '#666666',
+              light: '#999999'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      }
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: theme('colors.success');
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-text-primary min-h-screen">
+  <!-- 小程序容器 -->
+  <div class="max-w-xs mx-auto bg-white min-h-screen relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div class="flex justify-between items-center px-4 py-3 border-b">
+        <div class="flex items-center">
+          <i class="fa fa-home text-primary mr-2"></i>
+          <span class="font-medium">简约技工</span>
+        </div>
+        <div class="text-gray-500 text-sm">
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="p-4 pb-20">
+      <!-- 维修人员区域 -->
+      <section class="mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="font-medium">推荐维修人员</h2>
+          <a href="#" class="text-secondary text-sm">更多</a>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-4">
+          <!-- 维修人员1 -->
+          <a href="worker-detail.html?id=1" class="flex flex-column items-center p-3 bg-white-card rounded-lg shadow-card card-hover">
+            <div class="relative mb-2">
+              <div class="w-16 h-16 bg-blue-100 flex items-center justify-center overflow-hidden border-2 border-primary">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/7417d00c7f684177bd6ee44005950c6c~tplv-a9rns2rl98-image.image?rcl=20251029142257199C3DA00985FF8494B5&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1762323781&amp;x-signature=USQbhbjZQPaPOyOoszH5rezO1dg%3D" alt="维修人员" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="flex flex-column items-center">
+              <h3 class="font-medium text-sm">王师傅</h3>
+              <div class="flex items-center text-yellow-500 text-xs mt-1">
+                <i class="fa fa-star"></i>
+                <span class="text-text-light ml-1">4.9/5.0</span>
+              </div>
+            </div>
+          </a>
+          
+          <!-- 维修人员2 -->
+          <a href="worker-detail.html?id=2" class="flex flex-column items-center p-3 bg-card rounded-lg shadow-card card-hover">
+            <div class="relative mb-2">
+              <div class="w-16 h-16 bg-blue-100 flex items-center justify-center overflow-hidden border-2 border-primary">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/899cf1a76a754695b920151b118924bc~tplv-a9rns2rl98-image.image?rcl=20251029142315AED3E33BB8AF255A6217&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1762323799&amp;x-signature=GMKNgmPoubJtBrweCvXPXUTAs98%3D" alt="维修人员" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="flex flex-column items-center">
+              <h3 class="font-medium text-sm">李师傅</h3>
+              <div class="flex items-center text-yellow-500 text-xs mt-1">
+                <i class="fa fa-star"></i>
+                <span class="text-text-light ml-1">4.8/5.0</span>
+              </div>
+            </div>
+          </a>
+          
+          <!-- 维修人员3 -->
+          <a href="worker-detail.html?id=3" class="flex flex-column items-center p-3 bg-card rounded-lg shadow-card card-hover">
+            <div class="relative mb-2">
+              <div class="w-16 h-16 bg-blue-100 flex items-center justify-center overflow-hidden border-2 border-primary">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/baaa2eae7848403d923bc1bfb903699c~tplv-a9rns2rl98-image.image?rcl=2025102914235711744536814885551B9D&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1762323841&amp;x-signature=cLsDGG0HdqFfyGqghPAWkN5cJjc%3D" alt="维修人员" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="flex flex-column items-center">
+              <h3 class="font-medium text-sm">赵师傅</h3>
+              <div class="flex items-center text-yellow-500 text-xs mt-1">
+                <i class="fa fa-star"></i>
+                <span class="text-text-light ml-1">4.7/5.0</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+      
+      <!-- 服务项目区域 -->
+      <section class="mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="font-medium">上门维修</h2>
+          <a href="#" class="text-secondary text-sm">更多</a>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-4">
+          <!-- 服务项目1 -->
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-3 text-white shadow-md card-hover">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-xs font-medium">水电维修</p>
+
+              </div>
+
+            </div>
+            <div class="mt-4">
+              <p class="text-xs mb-1">【专业上门维修】</p>
+              <div class="flex justify-between items-center">
+                <span class="text-lg font-bold">¥88</span>
+                <span class="text-xs">/次</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 服务项目2 -->
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-3 text-white shadow-md card-hover">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-xs font-medium">家电维修</p>
+
+              </div>
+
+            </div>
+            <div class="mt-4">
+              <p class="text-xs mb-1">【专业上门维修】</p>
+              <div class="flex justify-between-between items-center">
+                <span class="text-lg font-bold">¥128</span>
+                <span class="text-xs">/次</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 服务项目3 -->
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-3 text-white shadow-md card-hover">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-xs font-medium">管道维修</p>
+
+              </div>
+
+            </div>
+            <div class="mt-4">
+              <p class="text-xs mb-1">【专业上门维修】</p>
+              <div class="flex justify-between items-center">
+                <span class="text-lg font-bold">¥168</span>
+                <span class="text-xs">/次</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- 其他服务项目 -->
+      <section class="mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="font-medium">上门安装</h2>
+          <a href="#" class="text-secondary text-sm">更多</a>
+        </div>
+        
+        <div class="grid grid-cols-1 gap-4">
+          <!-- 上门维修1 -->
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-3 text-white shadow-md card-hover">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-xs font-medium">灯具维修</p>
+
+              </div>
+
+            </div>
+            <div class="mt-4">
+              <p class="text-xs mb-1">【专业上门维修】</p>
+              <div class="flex justify-between items-center">
+                <span class="text-lg font-bold">¥68</span>
+                <span class="text-xs">/次</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 上门维修2 -->
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-3 text-white shadow-md card-hover">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-xs font-medium">家具维修</p>
+
+              </div>
+
+            </div>
+            <div class="mt-4">
+              <p class="text-xs mb-1">【专业上门维修】</p>
+              <div class="flex justify-between items-center">
+                <span class="text-lg font-bold">¥88</span>
+                <span class="text-xs">/次</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 上门维修3 -->
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-3 text-white shadow-md card-hover">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-xs font-medium">家电维修</p>
+
+              </div>
+
+            </div>
+            <div class="mt-4">
+              <p class="text-xs mb-1">【专业上门维修】</p>
+              <div class="flex justify-between items-center">
+                <span class="text-lg font-bold">¥128</span>
+                <span class="text-xs">/次</span>
+              </div>
+            </div>
+          </div>
+          
+          
+        </div>
+      </section>
+      
+      
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-xs mx-auto bg-white border-t flex justify-around items-center py-2 z-10">
+      <a href="#" class="flex flex-col items-center text-primary flex-1">
+        <i class="fa fa-home text-lg"></i>
+        <span class="text-xs mt-1">首页</span>
+      </a>
+      <a href="messages.html" class="flex flex-col items-center text-text-light relative flex-1">
+        <i class="fa fa-commenting text-lg"></i>
+        <span class="text-xs mt-1">消息</span>
+        <span class="badge" id="message-badge">3</span>
+      </a>
+      <a href="mall.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-shopping-bag text-lg"></i>
+        <span class="text-xs mt-1">商城</span>
+      </a>
+      <a href="my.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-user text-lg"></i>
+        <span class="text-xs mt-1">我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化消息数量
+      initMessageCount();
+      
+      // 更新消息数量函数
+      function updateMessageCount(count) {
+        // 保存到localStorage
+        localStorage.setItem('unreadMessageCount', count);
+        
+        // 更新显示
+        const badge = document.getElementById('message-badge');
+        if (badge) {
+          if (count > 0) {
+            badge.textContent = count;
+            badge.style.display = 'flex';
+          } else {
+            badge.style.display = 'none';
+          }
+        }
+      }
+      
+      // 初始化消息数量
+      function initMessageCount() {
+        const savedCount = localStorage.getItem('unreadMessageCount');
+        const count = savedCount ? parseInt(savedCount) : 3; // 默认3条未读消息
+        updateMessageCount(count);
+      }
+      // 卡片点击事件
+      const serviceCards = document.querySelectorAll('.card-hover');
+      serviceCards.forEach(card => {
+        card.addEventListener('click', function() {
+          // 添加点击效果
+          this.classList.add('opacity-80');
+          setTimeout(() => {
+            this.classList.remove('opacity-80');
+          }, 200);
+          
+          // 获取卡片信息
+          const name = this.querySelector('h3')?.textContent || '服务';
+          const price = this.querySelector('p.text-primary')?.textContent || '';
+          
+          // 显示提示
+          if (price) {
+            showToast(`您选择了${name}，${price}`);
+          } else {
+            const orders = this.querySelector('p.text-text-light')?.textContent || '0单';
+            showToast(`您选择了${name}，${orders}`);
+          }
+        });
+      });
+      
+
+      
+      // 底部导航点击事件
+      const navItems = document.querySelectorAll('nav a');
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          // 移除所有导航项的激活状态
+          navItems.forEach(navItem => {
+            navItem.classList.remove('text-primary');
+            navItem.classList.add('text-text-light');
+          });
+          
+          // 添加当前项的激活状态
+          this.classList.remove('text-text-light');
+          this.classList.add('text-primary');
+          
+          // 获取导航名称
+          const navName = this.querySelector('span')?.textContent || '页面';
+          
+          // 显示提示
+          showToast(`切换到${navName}`);
+          
+          // 如果是当前页面，阻止默认行为
+          if (this.getAttribute('href') === window.location.pathname.split('/').pop()) {
+            e.preventDefault();
+          }
+        });
+      });
+      
+      // 显示提示函数
+      function showToast(message) {
+        // 创建提示元素
+        const toast = document.createElement('div');
+        toast.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black bg-opacity-70 text-white px-4 py-2 rounded-lg z-50';
+        toast.textContent = message;
+        
+        // 添加到页面
+        document.body.appendChild(toast);
+        
+        // 2秒后移除
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+          setTimeout(() => {
+            document.body.removeChild(toast);
+          }, 300);
+        }, 2000);
+      }
+    });
+  </script>
+
+
+
+</body></html>

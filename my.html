@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简约技工 - 个人中心</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF4D4F',
+            secondary: '#1890FF',
+            success: '#52C41A',
+            warning: '#FAAD14',
+            background: '#F5F5F5',
+            card: '#FFFFFF',
+            text: {
+              primary: '#333333',
+              secondary: '#666666',
+              light: '#999999'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      }
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: theme('colors.success');
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .list-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .list-item-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        color: #1890FF;
+      }
+      .list-item-content {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-text-primary min-h-screen">
+  <!-- 小程序容器 -->
+  <div class="max-w-xs mx-auto bg-white min-h-screen relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div class="flex justify-between items-center px-4 py-3 border-b">
+        <div class="flex items-center">
+          <span class="font-medium">我的</span>
+        </div>
+        <div class="text-gray-500">
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="pb-20">
+      <!-- 未登录状态 -->
+      <section class="bg-white min-h-[70vh] flex flex-col items-center justify-center p-4">
+        <div class="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center mb-6">
+          <i class="fa fa-user-o text-4xl text-gray-400"></i>
+        </div>
+        <h2 class="text-xl font-bold mb-2">请先登录</h2>
+        <p class="text-text-secondary text-center mb-8">登录后可查看个人信息、订单和优惠券等内容</p>
+        <!-- 登录选项卡 -->
+        <div class="w-full max-w-xs">
+          <div class="flex border-b mb-6">
+            <button id="quick-login-tab" class="flex-1 py-3 text-center font-medium text-primary border-b-2 border-primary">
+              快捷登录
+            </button>
+            <button id="password-login-tab" class="flex-1 py-3 text-center font-medium text-text-light">
+              密码登录
+            </button>
+          </div>
+          
+          <!-- 快捷登录表单 -->
+          <div id="quick-login-form" class="space-y-4">
+            <div class="relative">
+              <input type="tel" placeholder="请输入手机号" class="w-full border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+            <div class="relative">
+              <input type="text" placeholder="请输入验证码" class="w-full border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+              <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-primary text-sm">获取验证码</button>
+            </div>
+            <button class="bg-primary text-white py-3 rounded-lg w-full">
+              登录
+            </button>
+          </div>
+          
+          <!-- 密码登录表单 -->
+          <div id="password-login-form" class="space-y-4 hidden">
+            <div class="relative">
+              <input type="tel" placeholder="请输入手机号" class="w-full border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+            <div class="relative">
+              <input type="password" placeholder="请输入密码" class="w-full border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+              <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-text-light text-sm">忘记密码?</button>
+            </div>
+            <button class="bg-primary text-white py-3 rounded-lg w-full">
+              登录
+            </button>
+          </div>
+          
+          <!-- 用户协议和隐私政策 -->
+          <div class="flex items-center mt-6">
+            <input type="checkbox" id="agree-terms" class="w-4 h-4 text-primary focus:ring-primary border-gray-300 rounded">
+            <label for="agree-terms" class="ml-2 text-xs text-text-secondary">
+              已阅读并同意<a href="#" class="text-primary">《用户协议》</a>和<a href="#" class="text-primary">《隐私政策》</a>
+            </label>
+          </div>
+          
+          <!-- 随便逛逛按钮 -->
+          <div class="mt-8 text-center">
+            <button id="browse-btn" class="text-primary text-sm">
+              随便逛逛 <i class="fa fa-angle-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+        
+
+      </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+      // 选项卡切换功能
+      document.addEventListener('DOMContentLoaded', function() {
+        // 随便逛逛功能
+        const browseBtn = document.getElementById('browse-btn');
+        browseBtn.addEventListener('click', function() {
+          window.location.href = 'my-v39.html';
+        });
+        const browseContent = document.getElementById('browse-content');
+        
+        browseBtn.addEventListener('click', function() {
+          if (browseContent.classList.contains('hidden')) {
+            browseContent.classList.remove('hidden');
+            browseBtn.innerHTML = '收起 <i class="fa fa-angle-up ml-1"></i>';
+          } else {
+            browseContent.classList.add('hidden');
+            browseBtn.innerHTML = '随便逛逛 <i class="fa fa-angle-right ml-1"></i>';
+          }
+        });
+        const quickLoginTab = document.getElementById('quick-login-tab');
+        const passwordLoginTab = document.getElementById('password-login-tab');
+        const quickLoginForm = document.getElementById('quick-login-form');
+        const passwordLoginForm = document.getElementById('password-login-form');
+        const agreeTerms = document.getElementById('agree-terms');
+        const loginButtons = document.querySelectorAll('button.bg-primary');
+        
+        // 初始禁用登录按钮
+        loginButtons.forEach(button => {
+          button.disabled = true;
+          button.classList.add('opacity-50', 'cursor-not-allowed');
+        });
+        
+        // 选项卡切换
+        quickLoginTab.addEventListener('click', function() {
+          quickLoginTab.classList.add('text-primary', 'border-b-2', 'border-primary');
+          quickLoginTab.classList.remove('text-text-light');
+          passwordLoginTab.classList.remove('text-primary', 'border-b-2', 'border-primary');
+          passwordLoginTab.classList.add('text-text-light');
+          quickLoginForm.classList.remove('hidden');
+          passwordLoginForm.classList.add('hidden');
+        });
+        
+        passwordLoginTab.addEventListener('click', function() {
+          passwordLoginTab.classList.add('text-primary', 'border-b-2', 'border-primary');
+          passwordLoginTab.classList.remove('text-text-light');
+          quickLoginTab.classList.remove('text-primary', 'border-b-2', 'border-primary');
+          quickLoginTab.classList.add('text-text-light');
+          passwordLoginForm.classList.remove('hidden');
+          quickLoginForm.classList.add('hidden');
+        });
+        
+        // 复选框状态变化
+        agreeTerms.addEventListener('change', function() {
+          loginButtons.forEach(button => {
+            button.disabled = !this.checked;
+            if (this.checked) {
+              button.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+              button.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+          });
+        });
+        
+        // 登录按钮点击事件
+        loginButtons.forEach(button => {
+          button.addEventListener('click', function() {
+            if (agreeTerms.checked) {
+              // 模拟登录成功
+              alert('登录成功！');
+              // 这里可以添加实际的登录逻辑
+            } else {
+              alert('请先阅读并同意用户协议和隐私政策');
+            }
+          });
+        });
+        
+        // 获取验证码按钮点击事件
+        const getCodeBtn = document.querySelector('#quick-login-form button.absolute');
+        getCodeBtn.addEventListener('click', function() {
+          const phoneInput = document.querySelector('#quick-login-form input[type="tel"]');
+          const phone = phoneInput.value.trim();
+          
+          if (!/^1[3-9]\d{9}$/.test(phone)) {
+            alert('请输入正确的手机号');
+            return;
+          }
+          
+          // 模拟发送验证码
+          let countdown = 60;
+          getCodeBtn.disabled = true;
+          getCodeBtn.textContent = `${countdown}s后重新获取`;
+          
+          const timer = setInterval(() => {
+            countdown--;
+            getCodeBtn.textContent = `${countdown}s后重新获取`;
+            
+            if (countdown <= 0) {
+              clearInterval(timer);
+              getCodeBtn.disabled = false;
+              getCodeBtn.textContent = '获取验证码';
+            }
+          }, 1000);
+          
+          alert('验证码已发送，请注意查收');
+        });
+        
+        // 忘记密码按钮点击事件
+        const forgotPwdBtn = document.querySelector('#password-login-form button.absolute');
+        forgotPwdBtn.addEventListener('click', function() {
+          alert('忘记密码功能即将上线，敬请期待！');
+        });
+        
+        // 用户协议和隐私政策链接点击事件
+        const termsLinks = document.querySelectorAll('a.text-primary');
+        termsLinks.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert(`${this.textContent}内容`);
+          });
+        });
+      });
+    </script>
+    
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-xs mx-auto bg-white border-t flex justify-around items-center py-2 z-10">
+      <a href="index.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-home text-lg"></i>
+        <span class="text-xs mt-1">首页</span>
+      </a>
+      <a href="messages.html" class="flex flex-col items-center text-text-light relative flex-1">
+        <i class="fa fa-commenting text-lg"></i>
+        <span class="text-xs mt-1">消息</span>
+        <span class="badge" id="message-badge">3</span>
+      </a>
+      <a href="mall.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-shopping-bag text-lg"></i>
+        <span class="text-xs mt-1">商城</span>
+      </a>
+      <a href="my.html" class="flex flex-col items-center text-primary flex-1">
+        <i class="fa fa-user text-lg"></i>
+        <span class="text-xs mt-1">我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化消息数量
+      initMessageCount();
+      
+      // 底部导航点击事件
+      const navItems = document.querySelectorAll('nav a');
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          // 移除所有导航项的激活状态
+          navItems.forEach(navItem => {
+            navItem.classList.remove('text-primary');
+            navItem.classList.add('text-text-light');
+          });
+          
+          // 添加当前项的激活状态
+          this.classList.remove('text-text-light');
+          this.classList.add('text-primary');
+          
+          // 获取导航名称
+          const navName = this.querySelector('span')?.textContent || '页面';
+          
+          // 显示提示
+          showToast(`切换到${navName}`);
+          
+          // 如果是首页或我的页面，阻止默认行为
+          if (this.getAttribute('href') === '#') {
+            e.preventDefault();
+          }
+        });
+      });
+      
+      // 列表项点击事件
+      const listItems = document.querySelectorAll('.list-item');
+      listItems.forEach(item => {
+        item.addEventListener('click', function() {
+          // 获取列表项名称
+          const itemName = this.querySelector('.list-item-content span:first-child').textContent;
+          
+          // 显示提示
+          showToast(`您点击了${itemName}`);
+        });
+      });
+      
+      // 登录按钮点击事件
+      const loginButtons = document.querySelectorAll('button.bg-primary, button.border-primary');
+      loginButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // 添加点击效果
+          this.classList.add('opacity-80');
+          setTimeout(() => {
+            this.classList.remove('opacity-80');
+          }, 200);
+          
+          const buttonText = this.textContent.trim();
+          showToast(`${buttonText}功能即将上线，敬请期待！`);
+        });
+      });
+      
+      // 快捷登录按钮点击事件（隐藏）
+      const logoutButton = document.querySelector('button.w-full');
+      if (logoutButton) {
+        logoutButton.addEventListener('click', function() {
+          showToast('确定要退出登录吗？');
+        });
+      }
+      
+      // 维修工人入驻按钮点击事件
+      const joinButton = document.querySelector('.bg-gradient-to-r button');
+      if (joinButton) {
+        joinButton.addEventListener('click', function() {
+          // 添加点击效果
+          this.classList.add('opacity-80');
+          setTimeout(() => {
+            this.classList.remove('opacity-80');
+          }, 200);
+          
+          showToast('维修工人入驻功能即将上线线，敬请期待待！');
+        });
+      }
+      
+      // 显示提示函数
+      function showToast(message) {
+        // 创建提示元素
+        const toast = document.createElement('div');
+        toast.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black bg-opacity-70 text-white px-4 py-2 rounded-lg z-50';
+        toast.textContent = message;
+        
+        // 添加到页面
+        document.body.appendChild(toast);
+        
+        // 2秒后移除
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+          setTimeout(() => {
+            document.body.removeChild(toast);
+          }, 300);
+        }, 2000);
+      }
+      
+      // 初始化消息数量显示
+      function initMessageCount() {
+        const savedCount = localStorage.getItem('unreadMessageCount');
+        const count = savedCount ? parseInt(savedCount) : 3; // 默认3条未读消息
+        
+        // 更新底部导航栏的消息数量
+        const badge = document.getElementById('message-badge');
+        if (badge) {
+          if (count > 0) {
+            badge.textContent = count;
+            badge.style.display = 'flex';
+          } else {
+            badge.style.display = 'none';
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

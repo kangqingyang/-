@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简约技工 - 订单详情</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF4D4F',
+            secondary: '#1890FF',
+            success: '#52C41A',
+            warning: '#FAAD14',
+            background: '#F5F5F5',
+            card: '#FFFFFF',
+            text: {
+              primary: '#333333',
+              secondary: '#666666',
+              light: '#999999'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      }
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: theme('colors.primary');
+        color: white;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+      }
+      .avatar-blue {
+        border: 2px solid #1890FF;
+        background-color: #E6F7FF;
+      }
+      .avatar-green {
+        border: 2px solid #52C41A;
+        background-color: #F6FFED;
+      }
+      .avatar-orange {
+        border: 2px solid #FAAD14;
+        background-color: #FFFBE6;
+      }
+      .avatar-red {
+        border: 2px solid #FF4D4F;
+        background-color: #FFF2F0;
+      }
+      .progress-step {
+        position: relative;
+      }
+      .progress-step::after {
+        content: '';
+        position: absolute;
+        top: 12px;
+        left: 100%;
+        width: 100%;
+        height: 2px;
+        background-color: #E8E8E8;
+      }
+      .progress-step:last-child::after {
+        display: none;
+      }
+      .progress-step.active .step-circle {
+        background-color: theme('colors.primary');
+        color: white;
+      }
+      .progress-step.completed .step-circle {
+        background-color: theme('colors.success');
+        color: white;
+      }
+      .progress-step.active::after,
+      .progress-step.completed::after {
+        background-color: theme('colors.success');
+      }
+      .step-circle {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #E8E8E8;
+        color: #999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 8px;
+        font-size: 12px;
+      }
+      .step-text {
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+      }
+      .progress-step.active .step-text,
+      .progress-step.completed .step-text {
+        color: theme('colors.success');
+      }
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: theme('colors.success');
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-text-primary min-h-screen">
+  <!-- 小程序容器 -->
+  <div class="max-w-xs mx-auto bg-white min-h-screen relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div class="flex justify-between items-center px-4 py-3 border-b">
+        <div class="flex items-center">
+          <button id="back-to-messages" class="mr-4 text-text-secondary">
+            <i class="fa fa-arrow-left"></i>
+          </button>
+          <h1 class="text-lg font-medium">订单详情</h1>
+        </div>
+        <div>
+          <button class="text-text-secondary">
+            <i class="fa fa-phone"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+  <!-- 主要内容区域 -->
+  <main class="p-4 pb-20">
+    <!-- 订单状态 -->
+    <div class="bg-white p-4 border-b">
+    <div class="flex justify-between items-center mb-4">
+      <div>
+        <h2 class="text-lg font-medium">水电维修服务</h2>
+        <p class="text-text-light text-sm mt-1">订单编号: OD2025072100123</p>
+      </div>
+      <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded-full text-sm">服务中</span>
+    </div>
+    
+    <!-- 进度条 -->
+    <div class="flex justify-between items-center px-2">
+      <div class="progress-step completed">
+        <div class="step-circle">
+          <i class="fa fa-check"></i>
+        </div>
+        <div class="step-text">下单</div>
+      </div>
+      <div class="progress-step completed">
+        <div class="step-circle">
+          <i class="fa fa-check"></i>
+        </div>
+        <div class="step-text">接单</div>
+      </div>
+      <div class="progress-step active">
+        <div class="step-circle">3</div>
+        <div class="step-text">服务中</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle">4</div>
+        <div class="step-text">完成</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle">5</div>
+        <div class="step-text">支付</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 维修人员信息 -->
+  <div class="bg-white p-4 border-b">
+    <div class="flex items-center">
+      <div class="w-12 h-12 rounded-full avatar-green flex items-center justify-center mr-3">
+        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/7140b3b64573488bb47b50589877f8da~tplv-a9rns2rl98-image.image?rcl=20251029102432DAE312F337B16F56FD69&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1762309476&amp;x-signature=2jHKa0CWYHSc9bnsn92WwvUI%2Fbk%3D" alt="维修人员" class="w-full h-full rounded-full object-cover">
+      </div>
+      <div class="flex-1">
+        <div class="flex justify-between items-center">
+          <h3 class="font-medium">王师傅</h3>
+          <button class="text-secondary text-sm">联系师傅</button>
+        </div>
+        <div class="flex items-center text-yellow-500 text-xs mt-1">
+          <i class="fa fa-star"></i>
+          <span class="text-text-light ml-1">4.9/5.0</span>
+          <span class="text-text-light mx-2">|</span>
+          <span class="text-text-light">已完成128单</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 服务信息 -->
+  <div class="bg-white p-4 border-b">
+    <h3 class="font-medium mb-3">服务信息</h3>
+    <div class="bg-gray-50 rounded-lg p-3">
+      <div class="flex justify-between mb-2">
+        <span class="text-text-secondary">服务类型</span>
+        <span>水电维修</span>
+      </div>
+      <div class="flex justify-between mb-2">
+        <span class="text-text-secondary">服务时间</span>
+        <span>2025-07-21 14:00-16:00</span>
+      </div>
+      <div class="flex justify-between mb-2">
+        <span class="text-text-secondary">服务地址</span>
+        <span class="text-left">北京市朝阳区建国路88号SOHO现代城5号楼1单元1001室</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-text-secondary">服务描述</span>
+        <span class="text-left">卫生间水龙头漏水，需要更换新的水龙头</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 费用明细 -->
+  <div class="bg-white p-4 border-b">
+    <h3 class="font-medium mb-3">费用明细</h3>
+    <div class="bg-gray-50 rounded-lg p-3">
+      <div class="flex justify-between mb-2">
+        <span class="text-text-secondary">服务费用</span>
+        <span>¥88.00</span>
+      </div>
+      <div class="flex justify-between mb-2">
+        <span class="text-text-secondary">材料费</span>
+        <span>¥50.00</span>
+      </div>
+      <div class="flex justify-between mb-2">
+        <span class="text-text-secondary">优惠券</span>
+        <span class="text-primary">-¥20.00</span>
+      </div>
+      <div class="flex justify-between pt-2 border-t">
+        <span class="font-medium">总计</span>
+        <span class="font-medium text-primary">¥118.00</span>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <!-- 底部操作栏 -->
+  <div class="bg-white shadow-sm py-3 px-4 flex justify-between items-center border-t">
+    <div class="text-right">
+      <p class="text-text-light text-sm">应付金额</p>
+      <p class="text-primary text-lg font-medium">¥118.00</p>
+    </div>
+    <div class="flex">
+      <button class="bg-white border border-primary text-primary px-4 py-2 rounded-lg mr-2">取消订单</button>
+      <button class="bg-primary text-white px-6 py-2 rounded-lg">联系客服</button>
+    </div>
+  </div>
+  
+  <!-- 底部导航栏 -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-xs mx-auto bg-white border-t flex justify-around items-center py-2 z-10">
+    <a href="index.html" class="flex flex-col items-center text-text-light relative flex-1">
+      <i class="fa fa-home text-lg"></i>
+      <span class="text-xs mt-1">首页</span>
+    </a>
+    <a href="messages.html" class="flex flex-col items-center text-primary relative flex-1">
+      <i class="fa fa-commenting text-lg"></i>
+      <span class="text-xs mt-1">消息</span>
+      <span class="badge" id="message-badge">3</span>
+    </a>
+    <a href="my.html" class="flex flex-col items-center text-text-light relative flex-1">
+      <i class="fa fa-user text-lg"></i>
+      <span class="text-xs mt-1">我的</span>
+    </a>
+  </nav>
+</div>
+
+  <script>
+    // 返回消息页面按钮点击事件
+    document.getElementById('back-to-messages').addEventListener('click', function() {
+      window.location.href = 'messages.html';
+    });
+    
+    // 页面加载完成后初始化消息数量
+    document.addEventListener('DOMContentLoaded', function() {
+      initMessageCount();
+    });
+    
+    // 初始化消息数量显示
+    function initMessageCount() {
+      const savedCount = localStorage.getItem('unreadMessageCount');
+      const count = savedCount ? parseInt(savedCount) : 3; // 默认3条未读消息
+      
+      // 更新底部导航栏的消息数量
+      const badge = document.getElementById('message-badge');
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = count;
+          badge.style.display = 'flex';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+    }
+    
+    // 底部导航点击事件
+    const navItems = document.querySelectorAll('nav a');
+    navItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        // 移除所有导航项的激活状态
+        navItems.forEach(navItem => {
+          navItem.classList.remove('text-primary');
+          navItem.classList.add('text-text-light');
+        });
+        
+        // 添加当前项的激活状态
+        this.classList.remove('text-text-light');
+        this.classList.add('text-primary');
+        
+        // 获取导航名称
+        const navName = this.querySelector('span')?.textContent || '页面';
+        
+        // 显示提示
+        showToast(`切换到${navName}`);
+        
+        // 如果是当前页面，阻止默认行为
+        if (this.getAttribute('href') === window.location.pathname.split('/').pop()) {
+          e.preventDefault();
+        }
+      });
+    });
+    
+    // 显示提示函数
+    function showToast(message) {
+      // 创建提示元素
+      const toast = document.createElement('div');
+      toast.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black bg-opacity-70 text-white px-4 py-2 rounded-lg z-50';
+      toast.textContent = message;
+      
+      // 添加到页面
+      document.body.appendChild(toast);
+      
+      // 2秒后移除
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 2000);
+    }
+    
+    // 按钮点击事件
+    document.querySelectorAll('.bg-white button').forEach(button => {
+      button.addEventListener('click', function() {
+        const buttonText = this.textContent;
+        showToast(`您点击了"${buttonText}"`);
+      });
+    });
+    
+    // 联系师傅按钮点击事件
+    document.querySelector('button.text-secondary').addEventListener('click', function() {
+      showToast('正在拨打王师傅电话...');
+    });
+  </script>
+</body>
+</html>

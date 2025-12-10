@@ -1,0 +1,212 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的 - 简约技工 V39</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF4D4F',
+            secondary: '#1890FF',
+            success: '#52C41A',
+            warning: '#FAAD14',
+            background: '#F5F5F5',
+            card: '#FFFFFF',
+            text: {
+              primary: '#333333',
+              secondary: '#666666',
+              light: '#999999'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      }
+      .badge {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        min-width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background-color: #FF4D4F;
+        color: white;
+        font-size: 12px;
+        line-height: 18px;
+        text-align: center;
+        padding: 0 5px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background font-sans text-text-primary min-h-screen">
+  <!-- 小程序容器 -->
+  <div class="max-w-xs mx-auto bg-white min-h-screen relative">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white border-b sticky top-0 z-10">
+      <div class="flex justify-between items-center px-4 py-3">
+        <div class="flex items-center">
+          <span class="font-medium">我的</span>
+        </div>
+        <div class="text-gray-500">
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="p-4 pb-20">
+      <!-- 未登录状态 -->
+      <section class="bg-white min-h-[70vh] flex flex-col">
+        <!-- 个人信息区域 -->
+        <div class="flex items-center p-4 border-b">
+          <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mr-4">
+            <i class="fa fa-user-o text-2xl text-gray-400"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center">
+              <span class="font-medium">游客</span>
+              <a href="my.html" class="ml-2 text-xs text-primary">登录/注册</a>
+            </div>
+            <p class="text-xs text-text-secondary mt-1">登录后享受更多服务</p>
+          </div>
+        </div>
+        
+        <!-- 快捷功能区域 -->
+        <div class="grid grid-cols-4 gap-4 py-6">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-2">
+              <i class="fa fa-headphones text-blue-500"></i>
+            </div>
+            <span class="text-xs">客服中心</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-2">
+              <i class="fa fa-info-circle text-green-500"></i>
+            </div>
+            <span class="text-xs">关于我们</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mb-2">
+              <i class="fa fa-cog text-purple-500"></i>
+            </div>
+            <span class="text-xs">设置</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center mb-2">
+              <i class="fa fa-user-plus text-orange-500"></i>
+            </div>
+            <span class="text-xs">工人入驻</span>
+          </div>
+        </div>
+        
+        <!-- 维修工人入驻模块 -->
+        <div class="bg-orange-50 rounded-lg p-4 mb-6">
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center mr-3">
+              <i class="fa fa-user-plus text-orange-500"></i>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-medium text-sm">维修工人入驻</h3>
+              <p class="text-xs text-text-secondary mt-1">成为平台维修师傅，开启接单赚钱之旅</p>
+            </div>
+            <button id="apply-worker-btn" class="text-xs bg-primary text-white px-3 py-1 rounded-full">
+              立即申请
+            </button>
+          </div>
+        </div>
+        
+        <!-- 服务推荐 -->
+        <div class="border-t pt-6">
+          <h3 class="text-lg font-medium mb-4">热门推荐维修服务</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="index.html" class="bg-gray-50 p-3 rounded-lg text-center">
+              <i class="fa fa-wrench text-primary text-xl mb-2"></i>
+              <p class="text-sm">家电维修</p>
+            </a>
+            <a href="index.html" class="bg-gray-50 p-3 rounded-lg text-center">
+              <i class="fa fa-plug text-primary text-xl mb-2"></i>
+              <p class="text-sm">水电维修</p>
+            </a>
+
+
+          </div>
+        </div>
+        
+
+      </section>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-xs mx-auto bg-white border-t flex justify-around items-center py-2 z-10">
+      <a href="index.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-home text-lg"></i>
+        <span class="text-xs mt-1">首页</span>
+      </a>
+      <a href="messages.html" class="flex flex-col items-center text-text-light relative flex-1">
+        <i class="fa fa-commenting text-lg"></i>
+        <span class="text-xs mt-1">消息</span>
+        <span class="badge" id="message-badge">3</span>
+      </a>
+      <a href="mall.html" class="flex flex-col items-center text-text-light flex-1">
+        <i class="fa fa-shopping-bag text-lg"></i>
+        <span class="text-xs mt-1">商城</span>
+      </a>
+      <a href="my.html" class="flex flex-col items-center text-primary flex-1">
+        <i class="fa fa-user text-lg"></i>
+        <span class="text-xs mt-1">我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 维修工人入驻按钮点击事件
+      const applyWorkerBtn = document.getElementById('apply-worker-btn');
+      applyWorkerBtn.addEventListener('click', function() {
+        alert('维修工人入驻功能即将上线，敬请期待！');
+      });
+      
+      // 模拟消息徽章
+      const messageBadge = document.getElementById('message-badge');
+      if (messageBadge) {
+        // 随机生成消息数量
+        const messageCount = Math.floor(Math.random() * 10);
+        if (messageCount > 0) {
+          messageBadge.textContent = messageCount > 9 ? '9+' : messageCount;
+        } else {
+          messageBadge.style.display = 'none';
+        }
+      }
+    });
+  </script>
+
+
+</body></html>
